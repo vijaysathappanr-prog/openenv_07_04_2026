@@ -9,7 +9,7 @@ app_port: 7860
 startup_duration_timeout: 1h
 ---
 
-# Job Readiness OpenEnv
+# Finance Management OpenEnv
 
 ## Environment variables
 
@@ -21,4 +21,4 @@ startup_duration_timeout: 1h
 
 ## Notes
 
-The environment logic is unchanged. The update separates OpenAI API configuration from the local OpenEnv server URL so the project can use the OpenAI client without breaking `/reset` and `/step`.
+The environment keeps the same reset-step-finalize structure, but the project concept is now personal finance management. It now stores and evaluates finance-specific values such as monthly salary, monthly expenses, target amount, monthly surplus, monthly goal savings, monthly investment allocation, finance topics like SIP and SEBI, and estimated months to reach the target.

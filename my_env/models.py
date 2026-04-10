@@ -1,5 +1,5 @@
 from pydantic import BaseModel, Field, field_validator
-from typing import List, Optional
+from typing import Any, List, Optional
 
 from my_env.score_utils import normalize_task_score
 
@@ -9,6 +9,14 @@ class PlannerState(BaseModel):
     difficulty: str
     user_input: str
     goal: str = ""
+    monthly_salary: float = 0.0
+    monthly_expenses: float = 0.0
+    target_amount: float = 0.0
+    monthly_surplus: float = 0.0
+    monthly_goal_savings: float = 0.0
+    monthly_investment_amount: float = 0.0
+    estimated_months: int = 0
+    financial_topics: List[str] = Field(default_factory=list)
     draft_plan: List[str] = Field(default_factory=list)
     tools: List[str] = Field(default_factory=list)
     timeline: str = ""
@@ -20,7 +28,7 @@ class PlannerState(BaseModel):
 
 class PlannerAction(BaseModel):
     action_type: str
-    content: Optional[str] = ""
+    content: Optional[Any] = ""
 
 
 class StepResult(BaseModel):

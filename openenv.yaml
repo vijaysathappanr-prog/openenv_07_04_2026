@@ -1,5 +1,5 @@
-name: job-readiness-task-planner
-description: An OpenEnv environment where an AI agent turns vague job-readiness requests into structured actionable plans.
+name: finance-management-planner
+description: An OpenEnv environment where an AI agent answers finance doubts and creates salary, expense, savings, investment, and target-achievement plans.
 version: "1.0.0"
 
 entrypoint:

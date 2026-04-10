@@ -6,7 +6,7 @@ from my_env.score_utils import normalize_task_score
 from openai_client import ping_llm_proxy
 
 
-class JobReadinessEnv:
+class FinanceManagementEnv:
     def __init__(self):
         self.current_task = None
         self.state = None
@@ -48,7 +48,17 @@ class JobReadinessEnv:
 
         try:
             if action_type == "identify_goal":
-                self.state.goal = str(content).strip()
+                if isinstance(content, dict):
+                    self.state.goal = str(content.get("goal", "")).strip()
+                    self.state.monthly_salary = float(content.get("monthly_salary", 0) or 0)
+                    self.state.monthly_expenses = float(content.get("monthly_expenses", 0) or 0)
+                    self.state.target_amount = float(content.get("target_amount", 0) or 0)
+                    self.state.monthly_surplus = float(content.get("monthly_surplus", 0) or 0)
+                    topics = content.get("financial_topics", [])
+                    if isinstance(topics, list):
+                        self.state.financial_topics = [str(x).strip() for x in topics if str(x).strip()]
+                else:
+                    self.state.goal = str(content).strip()
 
             elif action_type == "generate_plan":
                 if isinstance(content, list):
@@ -63,7 +73,13 @@ class JobReadinessEnv:
                     error = "suggest_tools content must be a list"
 
             elif action_type == "set_timeline":
-                self.state.timeline = str(content).strip()
+                if isinstance(content, dict):
+                    self.state.timeline = str(content.get("timeline", "")).strip()
+                    self.state.monthly_goal_savings = float(content.get("monthly_goal_savings", 0) or 0)
+                    self.state.monthly_investment_amount = float(content.get("monthly_investment_amount", 0) or 0)
+                    self.state.estimated_months = int(content.get("estimated_months", 0) or 0)
+                else:
+                    self.state.timeline = str(content).strip()
 
             elif action_type == "finalize":
                 self.state.done = True
@@ -85,3 +101,6 @@ class JobReadinessEnv:
             done=self.state.done,
             error=error
         )
+
+
+JobReadinessEnv = FinanceManagementEnv

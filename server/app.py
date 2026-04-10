@@ -6,10 +6,10 @@ from fastapi import HTTPException
 from pydantic import BaseModel
 import uvicorn
 
-from my_env.env import JobReadinessEnv
+from my_env.env import FinanceManagementEnv
 
-app = FastAPI(title="Job Readiness Task Planner Environment", version="0.2.0")
-env = JobReadinessEnv()
+app = FastAPI(title="Finance Management Planning Environment", version="0.2.0")
+env = FinanceManagementEnv()
 
 
 class ResetRequest(BaseModel):
@@ -23,7 +23,7 @@ class StepRequest(BaseModel):
 
 @app.get("/")
 def root():
-    return {"message": "Job Readiness OpenEnv is running"}
+    return {"message": "Finance Management OpenEnv is running"}
 
 
 @app.get("/reset")
@@ -72,22 +72,41 @@ def step_post(
         default=None,
         examples={
             "identify_goal": {
-                "summary": "Identify user goal",
+                "summary": "Identify financial goal",
                 "value": {
                     "action_type": "identify_goal",
-                    "content": "Learn AI tools and skills for job readiness",
+                    "content": {
+                        "goal": "Create a monthly savings plan and target-achievement strategy",
+                        "monthly_salary": 50000,
+                        "monthly_expenses": 32000,
+                        "target_amount": 120000,
+                        "monthly_surplus": 18000,
+                        "financial_topics": ["SIP", "SEBI"],
+                    },
                 },
             },
             "generate_plan": {
-                "summary": "Generate a draft plan",
+                "summary": "Generate a draft finance plan",
                 "value": {
                     "action_type": "generate_plan",
                     "content": [
-                        "Learn Python and AI basics",
-                        "Practice SQL and beginner ML",
-                        "Build 2 projects",
-                        "Create resume and portfolio",
+                        "Calculate salary minus monthly expenses",
+                        "Set aside emergency savings first",
+                        "Invest part of surplus into SIP or safe deposits",
+                        "Track progress monthly toward the target",
                     ],
+                },
+            },
+            "set_timeline": {
+                "summary": "Store savings split and estimated time",
+                "value": {
+                    "action_type": "set_timeline",
+                    "content": {
+                        "timeline": "Estimated time to reach the target is about 8 months if saving stays consistent.",
+                        "monthly_goal_savings": 8820,
+                        "monthly_investment_amount": 3780,
+                        "estimated_months": 8,
+                    },
                 },
             },
         },
