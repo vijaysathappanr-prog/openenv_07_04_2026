@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 .venv/
 __pycache__/
 *.pyc
@@ -6,6 +7,8 @@ __pycache__/
 *.dll
 .env
 
+=======
+>>>>>>> a0ed0a5bde0ff5359842ea4158f56662116b11d4
 *.7z filter=lfs diff=lfs merge=lfs -text
 *.arrow filter=lfs diff=lfs merge=lfs -text
 *.bin filter=lfs diff=lfs merge=lfs -text
