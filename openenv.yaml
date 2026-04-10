@@ -1,0 +1,15 @@
+name: finance-management-planner
+description: An OpenEnv environment where an AI agent answers finance doubts and creates salary, expense, savings, investment, and target-achievement plans.
+version: "1.0.0"
+
+entrypoint:
+  server: server.app:app
+
+environment:
+  observation_type: json
+  action_type: json
+
+tasks:
+  - easy
+  - medium
+  - hard
